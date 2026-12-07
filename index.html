@@ -164,7 +164,7 @@ los personajes de tus novelas.
 <input id="nombre">
 
 <label>Edad</label>
-<input id="edad" type="number" min="1" max="120" required>
+<input id="edad" type="text">
 
 <label>Profesión</label>
 <input id="profesion">
@@ -257,7 +257,7 @@ nombre:
 document.getElementById("nombre").value,
 
 edad:
-parseInt(document.getElementById("edad").value) || 0,
+document.getElementById("edad").value.trim(),
 
 profesion:
 document.getElementById("profesion").value,
@@ -328,9 +328,9 @@ html +=
 
 "<h3>"+biblioteca[i].nombre+"</h3>" +
 
-"<p><b>Edad:</b> " +
-(biblioteca[i].edad || "No indicada") +
-"</p>" +
+"<p><b>Edad:</b> ["+
+biblioteca[i].edad+
+"]</p>" +
 
 "<p><b>Profesión:</b> "+
 biblioteca[i].profesion+
