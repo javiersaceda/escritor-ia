@@ -287,6 +287,42 @@ profesion:"Fotógrafa",
 personalidad:"Observadora y sensible",
 conflicto:"Oculta un secreto familiar.",
 objetivo:"Descubrir la verdad."
+},
+
+{
+nombre:"Clara",
+edad:29,
+profesion:"Periodista",
+personalidad:"Valiente y curiosa",
+conflicto:"Investiga una trama peligrosa.",
+objetivo:"Publicar una exclusiva."
+},
+
+{
+nombre:"Diego",
+edad:38,
+profesion:"Escritor",
+personalidad:"Inteligente y obsesivo",
+conflicto:"Su novela parece anticipar hechos reales.",
+objetivo:"Terminar el libro."
+},
+
+{
+nombre:"Mateo",
+edad:45,
+profesion:"Profesor",
+personalidad:"Reflexivo y reservado",
+conflicto:"No logra perdonarse el pasado.",
+objetivo:"Encontrar redención."
+},
+
+{
+nombre:"Marcos",
+edad:41,
+profesion:"Arquitecto",
+personalidad:"Perfeccionista",
+conflicto:"Oculta una gran deuda.",
+objetivo:"Salvar a su familia."
 }
 
 ];
@@ -336,12 +372,40 @@ return;
 
 }
 
+function mostrarBiblioteca(){
+
 let biblioteca =
 JSON.parse(
-localStorage.getItem(
-"bibliotecaPersonajes"
-)
+localStorage.getItem("bibliotecaPersonajes")
 ) || [];
+
+let html = "";
+
+if(biblioteca.length===0){
+
+html = "No hay personajes guardados.";
+
+}else{
+
+for(let i=0;i<biblioteca.length;i++){
+
+html +=
+"<div class='tarjeta'>" +
+"<h3>" + biblioteca[i].nombre + "</h3>" +
+"<p><b>Profesión:</b> " +
+biblioteca[i].profesion +
+"</p>" +
+"</div>";
+
+}
+
+}
+
+document.getElementById("biblioteca")
+.innerHTML =
+"<h2>Biblioteca</h2>" + html;
+
+}
 
 biblioteca.push(personajeActual);
 
@@ -352,4 +416,10 @@ JSON.stringify(biblioteca)
 
 alert("Personaje guardado");
 
-}  
+}
+
+</script>
+
+</body>
+
+</html>
