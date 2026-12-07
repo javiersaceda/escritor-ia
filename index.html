@@ -14,7 +14,7 @@ box-sizing:border-box;
 }
 
 body{
-font-family:Arial,sans-serif;
+font-family:Arial,Helvetica,sans-serif;
 background:#eef2ff;
 color:#222;
 }
@@ -27,33 +27,38 @@ text-align:center;
 }
 
 .contenedor{
-max-width:1000px;
+max-width:1200px;
 margin:auto;
 padding:20px;
 }
 
 .menu{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
 gap:10px;
 margin-bottom:20px;
 }
 
 .menu button{
-padding:12px;
+padding:15px;
 border:none;
-border-radius:8px;
+border-radius:10px;
 background:#4f46e5;
 color:white;
 cursor:pointer;
+font-size:15px;
+}
+
+.menu button:hover{
+background:#3730a3;
 }
 
 .panel{
 background:white;
-padding:20px;
 border-radius:12px;
+padding:20px;
 box-shadow:0 2px 8px rgba(0,0,0,.1);
-min-height:400px;
+min-height:500px;
 }
 
 .pantalla{
@@ -66,20 +71,38 @@ display:block;
 
 .tarjeta{
 background:#f8fafc;
-padding:15px;
 border-left:5px solid #4f46e5;
+padding:15px;
+margin-bottom:15px;
 border-radius:8px;
-margin-top:10px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:6px;
 }
 
 .accion{
-margin-top:10px;
-padding:10px 15px;
+padding:12px;
 border:none;
+border-radius:6px;
 background:#4f46e5;
 color:white;
-border-radius:6px;
 cursor:pointer;
+}
+
+.accion:hover{
+background:#3730a3;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#666;
 }
 
 @media(max-width:600px){
@@ -96,11 +119,8 @@ grid-template-columns:1fr;
 <body>
 
 <header>
-
 <h1>📚 Escritor IA</h1>
-
-<p>Herramienta para escritores</p>
-
+<p>Gestor de personajes para novelas</p>
 </header>
 
 <div class="contenedor">
@@ -129,8 +149,8 @@ Biblioteca
 
 <div class="tarjeta">
 
-Crea personajes para tus historias y guárdalos
-en tu biblioteca personal.
+Utiliza esta aplicación para crear y guardar
+los personajes de tus novelas.
 
 </div>
 
@@ -138,21 +158,29 @@ en tu biblioteca personal.
 
 <div id="personajes" class="pantalla">
 
-<h2>Generador de personajes</h2>
+<h2>Nuevo personaje</h2>
 
-<button class="accion" onclick="generarPersonaje()">
-Generar personaje
-</button>
+<label>Nombre</label>
+<input id="nombre">
+
+<label>Edad</label>
+<input id="edad" type="number">
+
+<label>Profesión</label>
+<input id="profesion">
+
+<label>Personalidad</label>
+<textarea id="personalidad"></textarea>
+
+<label>Objetivo</label>
+<textarea id="objetivo"></textarea>
+
+<label>Conflicto</label>
+<textarea id="conflicto"></textarea>
 
 <button class="accion" onclick="guardarPersonaje()">
 Guardar personaje
 </button>
-
-<div id="fichaPersonaje" class="tarjeta">
-
-Pulsa "Generar personaje".
-
-</div>
 
 </div>
 
@@ -174,7 +202,7 @@ No hay personajes guardados.
 
 <div class="tarjeta">
 
-Próximamente.
+Módulo pendiente.
 
 </div>
 
@@ -186,13 +214,19 @@ Próximamente.
 
 <div class="tarjeta">
 
-Próximamente.
+Módulo pendiente.
 
 </div>
 
 </div>
 
 </div>
+
+<footer>
+
+Escritor IA 1.0
+
+</footer>
 
 </div>
 
@@ -215,6 +249,117 @@ document
 
 }
 
-let personajeActual = null;
+function guardarPersonaje(){
 
-const
+let personaje = {
+
+nombre:
+document.getElementById("nombre").value,
+
+edad:
+document.getElementById("edad").value,
+
+profesion:
+document.getElementById("profesion").value,
+
+personalidad:
+document.getElementById("personalidad").value,
+
+objetivo:
+document.getElementById("objetivo").value,
+
+conflicto:
+document.getElementById("conflicto").value
+
+};
+
+if(personaje.nombre===""){
+
+alert("Introduce un nombre");
+
+return;
+
+}
+
+let biblioteca =
+JSON.parse(
+localStorage.getItem("bibliotecaPersonajes")
+) || [];
+
+biblioteca.push(personaje);
+
+localStorage.setItem(
+"bibliotecaPersonajes",
+JSON.stringify(biblioteca)
+);
+
+alert("Personaje guardado");
+
+document.getElementById("nombre").value="";
+document.getElementById("edad").value="";
+document.getElementById("profesion").value="";
+document.getElementById("personalidad").value="";
+document.getElementById("objetivo").value="";
+document.getElementById("conflicto").value="";
+
+}
+
+function mostrarBiblioteca(){
+
+let biblioteca =
+JSON.parse(
+localStorage.getItem("bibliotecaPersonajes")
+) || [];
+
+let html = "<h2>Biblioteca</h2>";
+
+if(biblioteca.length===0){
+
+html +=
+"<div class='tarjeta'>No hay personajes guardados.</div>";
+
+}else{
+
+for(let i=0;i<biblioteca.length;i++){
+
+html +=
+
+"<div class='tarjeta'>" +
+
+"<h3>"+biblioteca[i].nombre+"</h3>" +
+
+"<p><b>Edad:</b> "+
+biblioteca[i].edad+
+"</p>" +
+
+"<p><b>Profesión:</b> "+
+biblioteca[i].profesion+
+"</p>" +
+
+"<p><b>Personalidad:</b> "+
+biblioteca[i].personalidad+
+"</p>" +
+
+"<p><b>Objetivo:</b> "+
+biblioteca[i].objetivo+
+"</p>" +
+
+"<p><b>Conflicto:</b> "+
+biblioteca[i].conflicto+
+"</p>" +
+
+"</div>";
+
+}
+
+}
+
+document.getElementById("biblioteca")
+.innerHTML = html;
+
+}
+
+</script>
+
+</body>
+</html>
