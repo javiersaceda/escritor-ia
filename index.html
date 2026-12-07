@@ -179,12 +179,19 @@ Esta aplicación te ayudará a crear:
 
 <div id="personajes" class="pantalla">
 
-<h2>Personajes</h2>
+<h2>Generador de personajes</h2>
 
-<div class="tarjeta">
+<button onclick="generarPersonaje()">
+Generar personaje
+</button>
 
-Generador de personajes
-(próximamente).
+<button onclick="guardarPersonaje()">
+Guardar personaje
+</button>
+
+<div id="fichaPersonaje" class="tarjeta">
+
+Pulsa "Generar personaje".
 
 </div>
 
@@ -261,3 +268,88 @@ pantallas.forEach(function(p){
 
 p.classList.remove("activa");
 
+});
+
+document
+.getElementById(id)
+.classList.add("activa");
+
+}
+
+let personajeActual = null;
+
+const personajes = [
+
+{
+nombre:"Lucía",
+edad:32,
+profesion:"Fotógrafa",
+personalidad:"Observadora y sensible",
+conflicto:"Oculta un secreto familiar.",
+objetivo:"Descubrir la verdad."
+}
+
+];
+
+function generarPersonaje(){
+
+personajeActual =
+personajes[
+Math.floor(Math.random()*personajes.length)
+];
+
+document.getElementById(
+"fichaPersonaje"
+).innerHTML =
+
+"<h3>"+personajeActual.nombre+"</h3>"+
+
+"<p><b>Edad:</b> "+
+personajeActual.edad+
+"</p>"+
+
+"<p><b>Profesión:</b> "+
+personajeActual.profesion+
+"</p>"+
+
+"<p><b>Personalidad:</b> "+
+personajeActual.personalidad+
+"</p>"+
+
+"<p><b>Conflicto:</b> "+
+personajeActual.conflicto+
+"</p>"+
+
+"<p><b>Objetivo:</b> "+
+personajeActual.objetivo+
+"</p>";
+
+}
+
+function guardarPersonaje(){
+
+if(!personajeActual){
+
+alert("Genera un personaje primero");
+
+return;
+
+}
+
+let biblioteca =
+JSON.parse(
+localStorage.getItem(
+"bibliotecaPersonajes"
+)
+) || [];
+
+biblioteca.push(personajeActual);
+
+localStorage.setItem(
+"bibliotecaPersonajes",
+JSON.stringify(biblioteca)
+);
+
+alert("Personaje guardado");
+
+}  
