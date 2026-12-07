@@ -257,7 +257,7 @@ nombre:
 document.getElementById("nombre").value,
 
 edad:
-document.getElementById("edad").value,
+parseInt(document.getElementById("edad").value) || 0,
 
 profesion:
 document.getElementById("profesion").value,
@@ -328,8 +328,8 @@ html +=
 
 "<h3>"+biblioteca[i].nombre+"</h3>" +
 
-"<p><b>Edad:</b> "+
-biblioteca[i].edad+
+"<p><b>Edad:</b> " +
+(biblioteca[i].edad || "No indicada") +
 "</p>" +
 
 "<p><b>Profesión:</b> "+
