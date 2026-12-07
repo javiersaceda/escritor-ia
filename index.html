@@ -1,21 +1,35 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <title>Escritor IA</title>
 </head>
 <body>
 
 <h1>📚 Escritor IA</h1>
 
-<button onclick="hola()">Generar personaje</button>
+<button onclick="generarPersonaje()">
+Generar personaje
+</button>
 
 <p id="texto">Pulsa el botón</p>
 
 <script>
-function hola() {
-document.getElementById('texto').innerHTML =
-'FUNCIONA';
+
+function generarPersonaje(){
+
+const nombres=["Lucía","Clara","Mateo","Marcos","Diego"];
+const profesiones=["Fotógrafa","Profesor","Escritor","Médico","Periodista"];
+
+const nombre=nombres[Math.floor(Math.random()*nombres.length)];
+const profesion=profesiones[Math.floor(Math.random()*profesiones.length)];
+const edad=Math.floor(Math.random()*30)+20;
+
+document.getElementById("texto").innerHTML=
+nombre+" · "+edad+" años · "+profesion;
+
 }
+
 </script>
 
 </body>
