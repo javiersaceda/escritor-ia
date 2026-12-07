@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>Escritor IA</title>
 </head>
+
 <body>
 
 <h1>📚 Escritor IA</h1>
@@ -18,15 +19,33 @@ Generar personaje
 
 function generarPersonaje(){
 
-const nombres=["Lucía","Clara","Mateo","Marcos","Diego"];
-const profesiones=["Fotógrafa","Profesor","Escritor","Médico","Periodista"];
+var nombres = [
+"Lucía",
+"Clara",
+"Mateo",
+"Marcos",
+"Diego"
+];
 
-const nombre=nombres[Math.floor(Math.random()*nombres.length)];
-const profesion=profesiones[Math.floor(Math.random()*profesiones.length)];
-const edad=Math.floor(Math.random()*30)+20;
+var profesiones = [
+"Fotógrafa",
+"Profesor",
+"Escritor",
+"Médico",
+"Periodista"
+];
 
-document.getElementById("texto").innerHTML=
-nombre+" · "+edad+" años · "+profesion;
+var nombre =
+nombres[Math.floor(Math.random()*nombres.length)];
+
+var profesion =
+profesiones[Math.floor(Math.random()*profesiones.length)];
+
+var edad =
+Math.floor(Math.random()*30)+20;
+
+document.getElementById("texto").innerHTML =
+nombre + ", " + edad + " años, " + profesion;
 
 }
 
