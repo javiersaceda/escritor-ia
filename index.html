@@ -6,7 +6,6 @@
 <title>Escritor IA</title>
 
 <style>
-
 *{
 margin:0;
 padding:0;
@@ -77,7 +76,8 @@ margin-bottom:15px;
 border-radius:8px;
 }
 
-input, textarea{
+input,
+textarea{
 width:100%;
 padding:10px;
 margin-top:5px;
@@ -87,12 +87,14 @@ border-radius:6px;
 }
 
 .accion{
-padding:12px;
+padding:10px 15px;
 border:none;
 border-radius:6px;
 background:#4f46e5;
 color:white;
 cursor:pointer;
+margin-right:5px;
+margin-top:10px;
 }
 
 .accion:hover{
@@ -112,7 +114,6 @@ grid-template-columns:1fr;
 }
 
 }
-
 </style>
 
 </head>
@@ -127,17 +128,25 @@ grid-template-columns:1fr;
 
 <div class="menu">
 
-<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('inicio')">
+Inicio
+</button>
 
-<button onclick="mostrar('personajes')">Personajes</button>
+<button onclick="mostrar('personajes')">
+Personajes
+</button>
 
 <button onclick="mostrar('biblioteca');mostrarBiblioteca();">
 Biblioteca
 </button>
 
-<button onclick="mostrar('tramas')">Tramas</button>
+<button onclick="mostrar('tramas')">
+Tramas
+</button>
 
-<button onclick="mostrar('escenarios')">Escenarios</button>
+<button onclick="mostrar('escenarios')">
+Escenarios
+</button>
 
 </div>
 
@@ -148,9 +157,8 @@ Biblioteca
 <h2>Bienvenido</h2>
 
 <div class="tarjeta">
-
-Utiliza esta aplicación para crear y guardar
-los personajes de tus novelas.
+Utiliza esta aplicación para crear y guardar los personajes de tus novelas.
+</div>
 
 </div>
 
@@ -192,32 +200,12 @@ No hay personajes guardados.
 
 </div>
 
-<h2>Consultar personajes</h2>
-
-<div id="consultaPersonajes">
-
-No hay personajes.
-
-</div>
-
-</div>
-  
-<div class="tarjeta">
-
-No hay personajes guardados.
-
-</div>
-
-</div>
-
 <div id="tramas" class="pantalla">
 
 <h2>Tramas</h2>
 
 <div class="tarjeta">
-
 Módulo pendiente.
-
 </div>
 
 </div>
@@ -227,9 +215,7 @@ Módulo pendiente.
 <h2>Escenarios</h2>
 
 <div class="tarjeta">
-
 Módulo pendiente.
-
 </div>
 
 </div>
@@ -237,9 +223,7 @@ Módulo pendiente.
 </div>
 
 <footer>
-
 Escritor IA 1.0
-
 </footer>
 
 </div>
@@ -257,8 +241,7 @@ p.classList.remove("activa");
 
 });
 
-document
-.getElementById(id)
+document.getElementById(id)
 .classList.add("activa");
 
 }
@@ -325,7 +308,17 @@ JSON.parse(
 localStorage.getItem("bibliotecaPersonajes")
 ) || [];
 
-let html = "<h2>Biblioteca</h2>";
+let html = `
+<h2>Biblioteca</h2>
+
+<input
+id="buscadorBiblioteca"
+placeholder="Buscar personaje..."
+onkeyup="filtrarBiblioteca()"
+style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ccc;border-radius:6px;">
+
+<div id="resultadoBiblioteca">
+`;
 
 if(biblioteca.length===0){
 
@@ -362,17 +355,17 @@ biblioteca[i].objetivo+
 biblioteca[i].conflicto+
 "</p>" +
 
-"<button class='accion' onclick='editarPersonaje("+i+")'>✏️ Editar</button> " +
+"<button class='accion' onclick='editarPersonaje("+i+")'>✏️ Editar</button>" +
 
 "<button class='accion' onclick='eliminarPersonaje("+i+")'>🗑️ Borrar</button>" +
 
 "</div>";
 
-"</div>";
-
 }
 
 }
+
+html += "</div>";
 
 document.getElementById("biblioteca")
 .innerHTML = html;
@@ -401,10 +394,6 @@ mostrarBiblioteca();
 
 function editarPersonaje(indice){
 
-biblioteca.splice(indice,1);
-
-}
-
 let biblioteca =
 JSON.parse(
 localStorage.getItem(
@@ -412,7 +401,8 @@ localStorage.getItem(
 )
 ) || [];
 
-let personaje = biblioteca[indice];
+let personaje =
+biblioteca[indice];
 
 mostrar("personajes");
 
@@ -440,8 +430,38 @@ localStorage.setItem(
 "bibliotecaPersonajes",
 JSON.stringify(biblioteca)
 );
+function filtrarBiblioteca(){
 
-}  
+let texto =
+document.getElementById(
+"buscadorBiblioteca"
+).value.toLowerCase();
+
+let tarjetas =
+document.querySelectorAll(
+"#resultadoBiblioteca .tarjeta"
+);
+
+tarjetas.forEach(function(t){
+
+let contenido =
+t.innerText.toLowerCase();
+
+if(contenido.includes(texto)){
+
+t.style.display = "block";
+
+}else{
+
+t.style.display = "none";
+
+}
+
+});
+
+}
+}
+
 </script>
 
 </body>
