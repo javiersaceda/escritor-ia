@@ -335,25 +335,15 @@ html +=
 
 "<h3>"+biblioteca[i].nombre+"</h3>" +
 
-"<p><b>Edad:</b> "+
-biblioteca[i].edad+
-"</p>" +
+"<p><b>Edad:</b> "+biblioteca[i].edad+"</p>" +
 
-"<p><b>Profesión:</b> "+
-biblioteca[i].profesion+
-"</p>" +
+"<p><b>Profesión:</b> "+biblioteca[i].profesion+"</p>" +
 
-"<p><b>Personalidad:</b> "+
-biblioteca[i].personalidad+
-"</p>" +
+"<p><b>Personalidad:</b> "+biblioteca[i].personalidad+"</p>" +
 
-"<p><b>Objetivo:</b> "+
-biblioteca[i].objetivo+
-"</p>" +
+"<p><b>Objetivo:</b> "+biblioteca[i].objetivo+"</p>" +
 
-"<p><b>Conflicto:</b> "+
-biblioteca[i].conflicto+
-"</p>" +
+"<p><b>Conflicto:</b> "+biblioteca[i].conflicto+"</p>" +
 
 "<button class='accion' onclick='editarPersonaje("+i+")'>✏️ Editar</button>" +
 
@@ -363,11 +353,13 @@ biblioteca[i].conflicto+
 
 }
 
+}   // ← cierre del else
+
 html += "</div>";
 
-document.getElementById("biblioteca")
-.innerHTML = html;
+document.getElementById("biblioteca").innerHTML = html;
 
+}   // ← cierre de mostrarBiblioteca
 }
 
 function eliminarPersonaje(indice){
