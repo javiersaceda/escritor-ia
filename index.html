@@ -348,9 +348,9 @@ html +=
 
 "<h3>"+biblioteca[i].nombre+"</h3>" +
 
-"<p><b>Edad:</b> ["+
+"<p><b>Edad:</b> "+
 biblioteca[i].edad+
-"]</p>" +
+"</p>" +
 
 "<p><b>Profesión:</b> "+
 biblioteca[i].profesion+
@@ -367,6 +367,12 @@ biblioteca[i].objetivo+
 "<p><b>Conflicto:</b> "+
 biblioteca[i].conflicto+
 "</p>" +
+
+"<button class='accion' onclick='editarPersonaje("+i+")'>✏️ Editar</button> " +
+
+"<button class='accion' onclick='eliminarPersonaje("+i+")'>🗑️ Borrar</button>" +
+
+"</div>";
 
 "</div>";
 
@@ -441,6 +447,66 @@ document.getElementById(
 ).innerHTML = html;
 
 }
+
+function eliminarPersonaje(indice){
+
+let biblioteca =
+JSON.parse(
+localStorage.getItem(
+"bibliotecaPersonajes"
+)
+) || [];
+
+biblioteca.splice(indice,1);
+
+localStorage.setItem(
+"bibliotecaPersonajes",
+JSON.stringify(biblioteca)
+);
+
+mostrarBiblioteca();
+
+}
+
+function editarPersonaje(indice){
+
+let biblioteca =
+JSON.parse(
+localStorage.getItem(
+"bibliotecaPersonajes"
+)
+) || [];
+
+let personaje = biblioteca[indice];
+
+mostrar("personajes");
+
+document.getElementById("nombre").value =
+personaje.nombre;
+
+document.getElementById("edad").value =
+personaje.edad;
+
+document.getElementById("profesion").value =
+personaje.profesion;
+
+document.getElementById("personalidad").value =
+personaje.personalidad;
+
+document.getElementById("objetivo").value =
+personaje.objetivo;
+
+document.getElementById("conflicto").value =
+personaje.conflicto;
+
+biblioteca.splice(indice,1);
+
+localStorage.setItem(
+"bibliotecaPersonajes",
+JSON.stringify(biblioteca)
+);
+
+}  
 </script>
 
 </body>
