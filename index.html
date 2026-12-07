@@ -427,7 +427,32 @@ function filtrarBiblioteca(){
 
 let texto =
 document.getElementById(
-"buscadorBiblioteca
+"buscadorBiblioteca"
+).value.toLowerCase();
+
+let tarjetas =
+document.querySelectorAll(
+"#resultadoBiblioteca .tarjeta"
+);
+
+tarjetas.forEach(function(t){
+
+let contenido =
+t.innerText.toLowerCase();
+
+if(contenido.includes(texto)){
+
+t.style.display = "block";
+
+}else{
+
+t.style.display = "none";
+
+}
+
+});
+
+}
 
 
 </script>
