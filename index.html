@@ -345,7 +345,7 @@ html +=
 
 "<p><b>Conflicto:</b> "+biblioteca[i].conflicto+"</p>" +
 
-"<button class='accion' onclick='editarPersonaje("+i+")'>✏️ Editar</button>" +
+"<button class='accion' onclick='editarPersonaje("+i+")'>✏️ Editar</button> " +
 
 "<button class='accion' onclick='eliminarPersonaje("+i+")'>🗑️ Borrar</button>" +
 
@@ -353,13 +353,14 @@ html +=
 
 }
 
-}   // ← cierre del else
+}
 
 html += "</div>";
 
-document.getElementById("biblioteca").innerHTML = html;
+document.getElementById("biblioteca").innerHTML =
+html;
 
-   // ← cierre de mostrarBiblioteca
+}
 
 function eliminarPersonaje(indice){
 
@@ -419,38 +420,14 @@ localStorage.setItem(
 "bibliotecaPersonajes",
 JSON.stringify(biblioteca)
 );
+
 }
 
 function filtrarBiblioteca(){
 
 let texto =
 document.getElementById(
-"buscadorBiblioteca"
-).value.toLowerCase();
-
-let tarjetas =
-document.querySelectorAll(
-"#resultadoBiblioteca .tarjeta"
-);
-
-tarjetas.forEach(function(t){
-
-let contenido =
-t.innerText.toLowerCase();
-
-if(contenido.includes(texto)){
-
-t.style.display = "block";
-
-}else{
-
-t.style.display = "none";
-
-}
-
-});
-
-}
+"buscadorBiblioteca
 
 
 </script>
