@@ -1,61 +1,18 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Escritor IA</title>
-
-<style>
-body{
-    font-family: Arial, sans-serif;
-    text-align: center;
-    background: #f4f4f4;
-    padding: 50px;
-}
-
-button{
-    padding: 12px 20px;
-    font-size: 18px;
-    cursor: pointer;
-    background: #4f46e5;
-    color: white;
-    border: none;
-    border-radius: 8px;
-}
-
-button:hover{
-    background: #3730a3;
-}
-
-#resultado{
-    margin-top: 20px;
-    padding: 20px;
-    background: white;
-    border-radius: 10px;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-}
-</style>
-
-</head>
+<html>
 <body>
 
-<h1>📚 Escritor IA</h1>
+<h1>Prueba</h1>
 
-<p>Generador básico de personajes</p>
+<button onclick="hola()">Pulsar</button>
 
-<button onclick="generarPersonaje()">
-Generar personaje
-</button>
-
-<div id="resultado">
-Pulsa el botón para generar un personaje.
-</div>
+<p id="texto"></p>
 
 <script>
+function hola(){
+document.getElementById('texto').innerHTML='FUNCIONA';
+}
+</script>
 
-function generarPersonaje() {
-
-const nombres = [
-"Lucía","Clara
+</body>
+</html>
