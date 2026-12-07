@@ -2,300 +2,120 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Escritor IA</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
 body{
-    font-family:Arial, sans-serif;
-    background:linear-gradient(135deg,#667eea,#764ba2);
-    min-height:100vh;
-    padding:30px;
-}
-
-.container{
-    max-width:900px;
-    margin:auto;
-    background:white;
-    border-radius:20px;
-    padding:30px;
-    box-shadow:0 15px 35px rgba(0,0,0,.2);
-}
-
-h1{
+    font-family:Arial,sans-serif;
     text-align:center;
-    color:#333;
-    margin-bottom:10px;
-}
-
-.subtitulo{
-    text-align:center;
-    color:#666;
-    margin-bottom:30px;
-}
-
-.menu{
-    display:flex;
-    gap:15px;
-    flex-wrap:wrap;
-    justify-content:center;
-    margin-bottom:30px;
+    padding:40px;
+    background:#f4f4f4;
 }
 
 button{
+    padding:12px 20px;
+    font-size:18px;
+    cursor:pointer;
+    border:none;
     background:#4f46e5;
     color:white;
-    border:none;
-    padding:12px 20px;
     border-radius:8px;
-    cursor:pointer;
-    font-size:16px;
-    transition:.3s;
 }
 
-button:hover{
-    background:#3730a3;
-}
-
-.resultado{
-    background:#f7f7f7;
-    border-radius:10px;
-    padding:25px;
-    min-height:250px;
-    line-height:1.8;
-}
-
-h2{
-    color:#4f46e5;
-    margin-bottom:15px;
-}
-
-.guardar{
-    margin-top:20px;
-    background:#16a34a;
-}
-
-.guardar:hover{
-    background:#15803d;
-}
-
-.lista{
-    margin-top:20px;
-    border-top:1px solid #ddd;
-    padding-top:20px;
-}
-
-.personaje{
+#resultado{
+    margin:30px auto;
+    max-width:700px;
     background:white;
-    padding:15px;
-    margin-bottom:10px;
+    padding:20px;
     border-radius:10px;
-    border-left:5px solid #4f46e5;
+    text-align:left;
 }
 </style>
+
 </head>
-
 <body>
-
-<div class="container">
 
 <h1>📚 Escritor IA</h1>
 
-<p class="subtitulo">
-Herramienta gratuita para escritores
-</p>
-
-<div class="menu">
-
 <button onclick="generarPersonaje()">
-🧍 Generar personaje
+Generar personaje
 </button>
 
-<button onclick="verGuardados()">
-📂 Ver personajes guardados
-</button>
-
-</div>
-
-<div id="resultado" class="resultado">
-
-<h2>Bienvenido</h2>
-
-<p>
-Pulsa el botón para generar un personaje único para tu novela.
-</p>
-
-</div>
-
+<div id="resultado">
+Pulsa el botón para generar un personaje.
 </div>
 
 <script>
 
-let personajeActual = "";
+const personajes = [
 
-const nombres = [
-"Lucía","Elena","Valeria","Sara","Emma",
-"Noa","Clara","Paula","Irene","Andrea",
-"Mateo","Hugo","Daniel","Pablo","Adrián",
-"Leo","Álvaro","David","Martín","Lucas"
-];
+{
+nombre:"Lucía",
+edad:"32",
+profesion:"Fotógrafa",
+personalidad:"Observadora y sensible",
+conflicto:"Oculta un secreto familiar que podría destruir a las personas que ama."
+},
 
-const profesiones = [
-"escritor",
-"detective",
-"periodista",
-"arqueólogo",
-"médico",
-"profesor",
-"músico",
-"pintor",
-"abogado",
-"psicólogo"
-];
+{
+nombre:"Mateo",
+edad:"45",
+profesion:"Profesor de Historia",
+personalidad:"Reflexivo y reservado",
+conflicto:"No consigue perdonarse una decisión tomada veinte años atrás."
+},
 
-const rasgos = [
-"introvertido",
-"carismático",
-"ambicioso",
-"melancólico",
-"soñador",
-"rebelde",
-"valiente",
-"impulsivo",
-"perfeccionista",
-"reservado"
-];
+{
+nombre:"Diego",
+edad:"38",
+profesion:"Escritor",
+personalidad:"Inteligente y obsesivo",
+conflicto:"Busca terminar una novela que parece anticipar hechos reales."
+},
 
-const conflictos = [
-"miedo al abandono",
-"temor al fracaso",
-"culpa por el pasado",
-"dependencia emocional",
-"obsesión por el éxito",
-"falta de confianza",
-"deseo de venganza",
-"ansiedad constante",
-"un secreto oculto",
-"miedo a enamorarse"
-];
+{
+nombre:"Clara",
+edad:"29",
+profesion:"Periodista",
+personalidad:"Tenaz y curiosa",
+conflicto:"Investiga una trama de corrupción que amenaza su carrera."
+},
 
-const objetivos = [
-"resolver un misterio",
-"encontrar el amor",
-"publicar una novela",
-"descubrir la verdad",
-"escapar de su pasado",
-"salvar a su familia",
-"recuperar una amistad",
-"alcanzar la fama",
-"cumplir una promesa",
-"demostrar su valía"
-];
-
-function random(lista){
-    return lista[Math.floor(Math.random()*lista.length)];
+{
+nombre:"Marcos",
+edad:"41",
+profesion:"Arquitecto",
+personalidad:"Perfeccionista y distante",
+conflicto:"Su matrimonio se desmorona mientras intenta ocultar una gran deuda."
 }
+
+];
 
 function generarPersonaje(){
 
-const nombre = random(nombres);
-const edad = Math.floor(Math.random()*45)+18;
-const profesion = random(profesiones);
-const rasgo = random(rasgos);
-const conflicto = random(conflictos);
-const objetivo = random(objetivos);
+const personaje =
+personajes[Math.floor(Math.random()*personajes.length)];
 
-personajeActual = `
-Nombre: ${nombre}
-Edad: ${edad}
-Profesión: ${profesion}
-Personalidad: ${rasgo}
-Conflicto: ${conflicto}
-Objetivo: ${objetivo}
-`;
+document.getElementById("resultado").innerHTML =
 
-document.getElementById("resultado").innerHTML = `
-<h2>${nombre}</h2>
+"<h2>"+personaje.nombre+"</h2>" +
 
-<p><strong>Edad:</strong> ${edad} años</p>
+"<p><strong>Edad:</strong> "+
+personaje.edad+
+" años</p>" +
 
-<p><strong>Profesión:</strong> ${profesion}</p>
+"<p><strong>Profesión:</strong> "+
+personaje.profesion+
+"</p>" +
 
-<p><strong>Personalidad:</strong> ${rasgo}</p>
+"<p><strong>Personalidad:</strong> "+
+personaje.personalidad+
+"</p>" +
 
-<p><strong>Conflicto interno:</strong> ${conflicto}</p>
+"<p><strong>Conflicto:</strong> "+
+personaje.conflicto+
+"</p>";
 
-<p><strong>Objetivo:</strong> ${objetivo}</p>
-
-<br>
-
-<p>
-${nombre} trabaja como ${profesion}. Su carácter ${rasgo}
-le obliga a enfrentarse continuamente a ${conflicto}.
-Durante la historia intentará ${objetivo}, pero deberá
-superar múltiples obstáculos antes de conseguirlo.
-</p>
-
-<button class="guardar" onclick="guardarPersonaje()">
-💾 Guardar personaje
-</button>
-`;
-}
-
-function guardarPersonaje(){
-
-if(personajeActual===""){
-alert("Genera primero un personaje.");
-return;
-}
-
-let guardados =
-JSON.parse(localStorage.getItem("personajes")) || [];
-
-guardados.push(personajeActual);
-
-localStorage.setItem(
-"personajes",
-JSON.stringify(guardados)
-);
-
-alert("Personaje guardado.");
-}
-
-function verGuardados(){
-
-let guardados =
-JSON.parse(localStorage.getItem("personajes")) || [];
-
-if(guardados.length===0){
-
-document.getElementById("resultado").innerHTML=`
-<h2>Sin personajes guardados</h2>
-<p>Aún no has guardado ninguno.</p>
-`;
-
-return;
-}
-
-let html="<h2>Personajes guardados</h2>";
-
-guardados.forEach(item=>{
-
-html+=`
-<div class="personaje">
-${item.replace(/\n/g,"<br>")}
-</div>
-`;
-
-});
-
-document.getElementById("resultado").innerHTML=html;
 }
 
 </script>
