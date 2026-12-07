@@ -2,38 +2,58 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escritor IA</title>
 
 <style>
 body{
-    font-family:Arial,sans-serif;
-    text-align:center;
-    padding:40px;
-    background:#f4f4f4;
+margin:0;
+padding:20px;
+font-family:Arial,sans-serif;
+background:#eef2ff;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+}
+
+h1{
+text-align:center;
 }
 
 button{
-    padding:12px 20px;
-    font-size:18px;
-    cursor:pointer;
-    border:none;
-    background:#4f46e5;
-    color:white;
-    border-radius:8px;
+width:100%;
+padding:12px;
+margin:5px 0;
+border:none;
+border-radius:8px;
+background:#4f46e5;
+color:white;
+font-size:16px;
+cursor:pointer;
 }
 
-#resultado{
-    margin:30px auto;
-    max-width:700px;
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    text-align:left;
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-top:15px;
+box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+.guardado{
+margin-top:10px;
+padding:10px;
+border-left:4px solid #4f46e5;
+background:#f8fafc;
 }
 </style>
-
 </head>
+
 <body>
+
+<div class="container">
 
 <h1>📚 Escritor IA</h1>
 
@@ -41,28 +61,42 @@ button{
 Generar personaje
 </button>
 
-<div id="resultado">
-Pulsa el botón para generar un personaje.
+<button onclick="guardarPersonaje()">
+Guardar personaje
+</button>
+
+<button onclick="verGuardados()">
+Ver guardados
+</button>
+
+<div id="resultado" class="card">
+Pulsa "Generar personaje"
+</div>
+
 </div>
 
 <script>
 
-const personajes = [
+let actual="";
+
+const personajes=[
 
 {
 nombre:"Lucía",
 edad:"32",
 profesion:"Fotógrafa",
 personalidad:"Observadora y sensible",
-conflicto:"Oculta un secreto familiar que podría destruir a las personas que ama."
+conflicto:"Oculta un secreto familiar.",
+objetivo:"Descubrir la verdad."
 },
 
 {
-nombre:"Mateo",
-edad:"45",
-profesion:"Profesor de Historia",
-personalidad:"Reflexivo y reservado",
-conflicto:"No consigue perdonarse una decisión tomada veinte años atrás."
+nombre:"Clara",
+edad:"29",
+profesion:"Periodista",
+personalidad:"Valiente y curiosa",
+conflicto:"Investiga una trama peligrosa.",
+objetivo:"Publicar una exclusiva."
 },
 
 {
@@ -70,52 +104,102 @@ nombre:"Diego",
 edad:"38",
 profesion:"Escritor",
 personalidad:"Inteligente y obsesivo",
-conflicto:"Busca terminar una novela que parece anticipar hechos reales."
+conflicto:"Su novela parece predecir el futuro.",
+objetivo:"Terminar el libro."
 },
 
 {
-nombre:"Clara",
-edad:"29",
-profesion:"Periodista",
-personalidad:"Tenaz y curiosa",
-conflicto:"Investiga una trama de corrupción que amenaza su carrera."
+nombre:"Mateo",
+edad:"45",
+profesion:"Profesor",
+personalidad:"Reflexivo y reservado",
+conflicto:"No logra perdonarse el pasado.",
+objetivo:"Encontrar redención."
 },
 
 {
 nombre:"Marcos",
 edad:"41",
 profesion:"Arquitecto",
-personalidad:"Perfeccionista y distante",
-conflicto:"Su matrimonio se desmorona mientras intenta ocultar una gran deuda."
+personalidad:"Perfeccionista",
+conflicto:"Oculta una gran deuda.",
+objetivo:"Salvar su vida familiar."
 }
 
 ];
 
 function generarPersonaje(){
 
-const personaje =
-personajes[Math.floor(Math.random()*personajes.length)];
+let p=
+personajes[
+Math.floor(
+Math.random()*personajes.length
+)];
 
-document.getElementById("resultado").innerHTML =
+actual=JSON.stringify(p);
 
-"<h2>"+personaje.nombre+"</h2>" +
+document.getElementById("resultado").innerHTML=
+"<h2>"+p.nombre+"</h2>"+
+"<p><b>Edad:</b> "+p.edad+"</p>"+
+"<p><b>Profesión:</b> "+p.profesion+"</p>"+
+"<p><b>Personalidad:</b> "+p.personalidad+"</p>"+
+"<p><b>Conflicto:</b> "+p.conflicto+"</p>"+
+"<p><b>Objetivo:</b> "+p.objetivo+"</p>";
+}
 
-"<p><strong>Edad:</strong> "+
-personaje.edad+
-" años</p>" +
+function guardarPersonaje(){
 
-"<p><strong>Profesión:</strong> "+
-personaje.profesion+
-"</p>" +
+if(actual===""){
+alert("Genera un personaje primero");
+return;
+}
 
-"<p><strong>Personalidad:</strong> "+
-personaje.personalidad+
-"</p>" +
+let lista=
+JSON.parse(
+localStorage.getItem("personajes")
+)||[];
 
-"<p><strong>Conflicto:</strong> "+
-personaje.conflicto+
-"</p>";
+lista.push(actual);
 
+localStorage.setItem(
+"personajes",
+JSON.stringify(lista)
+);
+
+alert("Guardado");
+}
+
+function verGuardados(){
+
+let lista=
+JSON.parse(
+localStorage.getItem("personajes")
+)||[];
+
+if(lista.length===0){
+
+document.getElementById("resultado")
+.innerHTML=
+"No hay personajes guardados";
+
+return;
+}
+
+let html="<h2>Personajes guardados</h2>";
+
+for(let i=0;i<lista.length;i++){
+
+let p=JSON.parse(lista[i]);
+
+html+=
+'<div class="guardado">'+
+'<b>'+p.nombre+'</b><br>'+
+p.profesion+
+'</div>';
+}
+
+document.getElementById("resultado")
+.innerHTML=html;
 }
 
 </script>
