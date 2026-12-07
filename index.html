@@ -1,208 +1,263 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Escritor IA</title>
 
 <style>
-body{
+
+*{
 margin:0;
-padding:20px;
-font-family:Arial,sans-serif;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
 background:#eef2ff;
+color:#222;
 }
 
-.container{
-max-width:800px;
-margin:auto;
-}
-
-h1{
+header{
+background:#4338ca;
+color:white;
+padding:20px;
 text-align:center;
 }
 
-button{
-width:100%;
-padding:12px;
-margin:5px 0;
+header p{
+margin-top:8px;
+opacity:.9;
+}
+
+.contenedor{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:10px;
+margin-bottom:20px;
+}
+
+.menu button{
+padding:15px;
 border:none;
-border-radius:8px;
+border-radius:10px;
 background:#4f46e5;
 color:white;
-font-size:16px;
 cursor:pointer;
+font-size:15px;
 }
 
-.card{
+.menu button:hover{
+background:#3730a3;
+}
+
+.panel{
 background:white;
+border-radius:12px;
 padding:20px;
-border-radius:10px;
-margin-top:15px;
-box-shadow:0 2px 6px rgba(0,0,0,.1);
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+min-height:400px;
 }
 
-.guardado{
-margin-top:10px;
-padding:10px;
-border-left:4px solid #4f46e5;
-background:#f8fafc;
+.pantalla{
+display:none;
 }
+
+.pantalla.activa{
+display:block;
+}
+
+h2{
+margin-bottom:15px;
+}
+
+.tarjeta{
+background:#f8fafc;
+border-left:5px solid #4f46e5;
+padding:15px;
+margin-bottom:15px;
+border-radius:8px;
+}
+
+footer{
+margin-top:20px;
+text-align:center;
+font-size:14px;
+color:#666;
+padding:20px;
+}
+
+@media(max-width:600px){
+
+header h1{
+font-size:28px;
+}
+
+.menu{
+grid-template-columns:1fr;
+}
+
+}
+
 </style>
+
 </head>
 
 <body>
 
-<div class="container">
+<header>
 
 <h1>📚 Escritor IA</h1>
 
-<button onclick="generarPersonaje()">
-Generar personaje
+<p>
+Herramienta para escritores
+</p>
+
+</header>
+
+<div class="contenedor">
+
+<div class="menu">
+
+<button onclick="mostrar('inicio')">
+Inicio
 </button>
 
-<button onclick="guardarPersonaje()">
-Guardar personaje
+<button onclick="mostrar('personajes')">
+Personajes
 </button>
 
-<button onclick="verGuardados()">
-Ver guardados
+<button onclick="mostrar('tramas')">
+Tramas
 </button>
 
-<div id="resultado" class="card">
-Pulsa "Generar personaje"
+<button onclick="mostrar('escenarios')">
+Escenarios
+</button>
+
+<button onclick="mostrar('biblioteca')">
+Biblioteca
+</button>
+
+<button onclick="mostrar('ajustes')">
+Ajustes
+</button>
+
 </div>
+
+<div class="panel">
+
+<div id="inicio" class="pantalla activa">
+
+<h2>Bienvenido</h2>
+
+<div class="tarjeta">
+
+Esta aplicación te ayudará a crear:
+
+<ul>
+<li>Personajes</li>
+<li>Tramas</li>
+<li>Escenarios</li>
+<li>Conflictos</li>
+<li>Capítulos</li>
+</ul>
+
+</div>
+
+</div>
+
+<div id="personajes" class="pantalla">
+
+<h2>Personajes</h2>
+
+<div class="tarjeta">
+
+Generador de personajes
+(próximamente).
+
+</div>
+
+</div>
+
+<div id="tramas" class="pantalla">
+
+<h2>Tramas</h2>
+
+<div class="tarjeta">
+
+Generador de tramas
+(próximamente).
+
+</div>
+
+</div>
+
+<div id="escenarios" class="pantalla">
+
+<h2>Escenarios</h2>
+
+<div class="tarjeta">
+
+Generador de escenarios
+(próximamente).
+
+</div>
+
+</div>
+
+<div id="biblioteca" class="pantalla">
+
+<h2>Biblioteca</h2>
+
+<div class="tarjeta">
+
+Aquí aparecerán los elementos guardados.
+
+</div>
+
+</div>
+
+<div id="ajustes" class="pantalla">
+
+<h2>Ajustes</h2>
+
+<div class="tarjeta">
+
+Configuración de la aplicación.
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+Escritor IA v1.0
+
+</footer>
 
 </div>
 
 <script>
 
-let actual="";
+function mostrar(id){
 
-const personajes=[
+let pantallas =
+document.querySelectorAll(".pantalla");
 
-{
-nombre:"Lucía",
-edad:"32",
-profesion:"Fotógrafa",
-personalidad:"Observadora y sensible",
-conflicto:"Oculta un secreto familiar.",
-objetivo:"Descubrir la verdad."
-},
+pantallas.forEach(function(p){
 
-{
-nombre:"Clara",
-edad:"29",
-profesion:"Periodista",
-personalidad:"Valiente y curiosa",
-conflicto:"Investiga una trama peligrosa.",
-objetivo:"Publicar una exclusiva."
-},
+p.classList.remove("activa");
 
-{
-nombre:"Diego",
-edad:"38",
-profesion:"Escritor",
-personalidad:"Inteligente y obsesivo",
-conflicto:"Su novela parece predecir el futuro.",
-objetivo:"Terminar el libro."
-},
-
-{
-nombre:"Mateo",
-edad:"45",
-profesion:"Profesor",
-personalidad:"Reflexivo y reservado",
-conflicto:"No logra perdonarse el pasado.",
-objetivo:"Encontrar redención."
-},
-
-{
-nombre:"Marcos",
-edad:"41",
-profesion:"Arquitecto",
-personalidad:"Perfeccionista",
-conflicto:"Oculta una gran deuda.",
-objetivo:"Salvar su vida familiar."
-}
-
-];
-
-function generarPersonaje(){
-
-let p=
-personajes[
-Math.floor(
-Math.random()*personajes.length
-)];
-
-actual=JSON.stringify(p);
-
-document.getElementById("resultado").innerHTML=
-"<h2>"+p.nombre+"</h2>"+
-"<p><b>Edad:</b> "+p.edad+"</p>"+
-"<p><b>Profesión:</b> "+p.profesion+"</p>"+
-"<p><b>Personalidad:</b> "+p.personalidad+"</p>"+
-"<p><b>Conflicto:</b> "+p.conflicto+"</p>"+
-"<p><b>Objetivo:</b> "+p.objetivo+"</p>";
-}
-
-function guardarPersonaje(){
-
-if(actual===""){
-alert("Genera un personaje primero");
-return;
-}
-
-let lista=
-JSON.parse(
-localStorage.getItem("personajes")
-)||[];
-
-lista.push(actual);
-
-localStorage.setItem(
-"personajes",
-JSON.stringify(lista)
-);
-
-alert("Guardado");
-}
-
-function verGuardados(){
-
-let lista=
-JSON.parse(
-localStorage.getItem("personajes")
-)||[];
-
-if(lista.length===0){
-
-document.getElementById("resultado")
-.innerHTML=
-"No hay personajes guardados";
-
-return;
-}
-
-let html="<h2>Personajes guardados</h2>";
-
-for(let i=0;i<lista.length;i++){
-
-let p=JSON.parse(lista[i]);
-
-html+=
-'<div class="guardado">'+
-'<b>'+p.nombre+'</b><br>'+
-p.profesion+
-'</div>';
-}
-
-document.getElementById("resultado")
-.innerHTML=html;
-}
-
-</script>
-
-</body>
-</html>
