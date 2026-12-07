@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Escritor IA</title>
 
 <style>
@@ -17,7 +14,7 @@ box-sizing:border-box;
 }
 
 body{
-font-family:Arial,Helvetica,sans-serif;
+font-family:Arial,sans-serif;
 background:#eef2ff;
 color:#222;
 }
@@ -29,42 +26,32 @@ padding:20px;
 text-align:center;
 }
 
-header p{
-margin-top:8px;
-opacity:.9;
-}
-
 .contenedor{
-max-width:1200px;
+max-width:1000px;
 margin:auto;
 padding:20px;
 }
 
 .menu{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
 gap:10px;
 margin-bottom:20px;
 }
 
 .menu button{
-padding:15px;
+padding:12px;
 border:none;
-border-radius:10px;
+border-radius:8px;
 background:#4f46e5;
 color:white;
 cursor:pointer;
-font-size:15px;
-}
-
-.menu button:hover{
-background:#3730a3;
 }
 
 .panel{
 background:white;
-border-radius:12px;
 padding:20px;
+border-radius:12px;
 box-shadow:0 2px 8px rgba(0,0,0,.1);
 min-height:400px;
 }
@@ -77,31 +64,25 @@ display:none;
 display:block;
 }
 
-h2{
-margin-bottom:15px;
-}
-
 .tarjeta{
 background:#f8fafc;
-border-left:5px solid #4f46e5;
 padding:15px;
-margin-bottom:15px;
+border-left:5px solid #4f46e5;
 border-radius:8px;
+margin-top:10px;
 }
 
-footer{
-margin-top:20px;
-text-align:center;
-font-size:14px;
-color:#666;
-padding:20px;
+.accion{
+margin-top:10px;
+padding:10px 15px;
+border:none;
+background:#4f46e5;
+color:white;
+border-radius:6px;
+cursor:pointer;
 }
 
 @media(max-width:600px){
-
-header h1{
-font-size:28px;
-}
 
 .menu{
 grid-template-columns:1fr;
@@ -112,16 +93,13 @@ grid-template-columns:1fr;
 </style>
 
 </head>
-
 <body>
 
 <header>
 
 <h1>📚 Escritor IA</h1>
 
-<p>
-Herramienta para escritores
-</p>
+<p>Herramienta para escritores</p>
 
 </header>
 
@@ -129,29 +107,17 @@ Herramienta para escritores
 
 <div class="menu">
 
-<button onclick="mostrar('inicio')">
-Inicio
-</button>
+<button onclick="mostrar('inicio')">Inicio</button>
 
-<button onclick="mostrar('personajes')">
-Personajes
-</button>
+<button onclick="mostrar('personajes')">Personajes</button>
 
-<button onclick="mostrar('tramas')">
-Tramas
-</button>
-
-<button onclick="mostrar('escenarios')">
-Escenarios
-</button>
-
-<button onclick="mostrar('biblioteca')">
+<button onclick="mostrar('biblioteca');mostrarBiblioteca();">
 Biblioteca
 </button>
 
-<button onclick="mostrar('ajustes')">
-Ajustes
-</button>
+<button onclick="mostrar('tramas')">Tramas</button>
+
+<button onclick="mostrar('escenarios')">Escenarios</button>
 
 </div>
 
@@ -163,15 +129,8 @@ Ajustes
 
 <div class="tarjeta">
 
-Esta aplicación te ayudará a crear:
-
-<ul>
-<li>Personajes</li>
-<li>Tramas</li>
-<li>Escenarios</li>
-<li>Conflictos</li>
-<li>Capítulos</li>
-</ul>
+Crea personajes para tus historias y guárdalos
+en tu biblioteca personal.
 
 </div>
 
@@ -181,11 +140,11 @@ Esta aplicación te ayudará a crear:
 
 <h2>Generador de personajes</h2>
 
-<button onclick="generarPersonaje()">
+<button class="accion" onclick="generarPersonaje()">
 Generar personaje
 </button>
 
-<button onclick="guardarPersonaje()">
+<button class="accion" onclick="guardarPersonaje()">
 Guardar personaje
 </button>
 
@@ -197,14 +156,25 @@ Pulsa "Generar personaje".
 
 </div>
 
+<div id="biblioteca" class="pantalla">
+
+<h2>Biblioteca</h2>
+
+<div class="tarjeta">
+
+No hay personajes guardados.
+
+</div>
+
+</div>
+
 <div id="tramas" class="pantalla">
 
 <h2>Tramas</h2>
 
 <div class="tarjeta">
 
-Generador de tramas
-(próximamente).
+Próximamente.
 
 </div>
 
@@ -216,44 +186,13 @@ Generador de tramas
 
 <div class="tarjeta">
 
-Generador de escenarios
-(próximamente).
-
-</div>
-
-</div>
-
-<div id="biblioteca" class="pantalla">
-
-<h2>Biblioteca</h2>
-
-<div class="tarjeta">
-
-Aquí aparecerán los elementos guardados.
-
-</div>
-
-</div>
-
-<div id="ajustes" class="pantalla">
-
-<h2>Ajustes</h2>
-
-<div class="tarjeta">
-
-Configuración de la aplicación.
+Próximamente.
 
 </div>
 
 </div>
 
 </div>
-
-<footer>
-
-Escritor IA v1.0
-
-</footer>
 
 </div>
 
@@ -278,148 +217,4 @@ document
 
 let personajeActual = null;
 
-const personajes = [
-
-{
-nombre:"Lucía",
-edad:32,
-profesion:"Fotógrafa",
-personalidad:"Observadora y sensible",
-conflicto:"Oculta un secreto familiar.",
-objetivo:"Descubrir la verdad."
-},
-
-{
-nombre:"Clara",
-edad:29,
-profesion:"Periodista",
-personalidad:"Valiente y curiosa",
-conflicto:"Investiga una trama peligrosa.",
-objetivo:"Publicar una exclusiva."
-},
-
-{
-nombre:"Diego",
-edad:38,
-profesion:"Escritor",
-personalidad:"Inteligente y obsesivo",
-conflicto:"Su novela parece anticipar hechos reales.",
-objetivo:"Terminar el libro."
-},
-
-{
-nombre:"Mateo",
-edad:45,
-profesion:"Profesor",
-personalidad:"Reflexivo y reservado",
-conflicto:"No logra perdonarse el pasado.",
-objetivo:"Encontrar redención."
-},
-
-{
-nombre:"Marcos",
-edad:41,
-profesion:"Arquitecto",
-personalidad:"Perfeccionista",
-conflicto:"Oculta una gran deuda.",
-objetivo:"Salvar a su familia."
-}
-
-];
-
-function generarPersonaje(){
-
-personajeActual =
-personajes[
-Math.floor(Math.random()*personajes.length)
-];
-
-document.getElementById(
-"fichaPersonaje"
-).innerHTML =
-
-"<h3>"+personajeActual.nombre+"</h3>"+
-
-"<p><b>Edad:</b> "+
-personajeActual.edad+
-"</p>"+
-
-"<p><b>Profesión:</b> "+
-personajeActual.profesion+
-"</p>"+
-
-"<p><b>Personalidad:</b> "+
-personajeActual.personalidad+
-"</p>"+
-
-"<p><b>Conflicto:</b> "+
-personajeActual.conflicto+
-"</p>"+
-
-"<p><b>Objetivo:</b> "+
-personajeActual.objetivo+
-"</p>";
-
-}
-
-function guardarPersonaje(){
-
-if(!personajeActual){
-
-alert("Genera un personaje primero");
-
-return;
-
-}
-
-function mostrarBiblioteca(){
-
-let biblioteca =
-JSON.parse(
-localStorage.getItem("bibliotecaPersonajes")
-) || [];
-
-let html = "";
-
-if(biblioteca.length===0){
-
-html = "No hay personajes guardados.";
-
-}else{
-
-for(let i=0;i<biblioteca.length;i++){
-
-html +=
-"<div class='tarjeta'>" +
-"<h3>" + biblioteca[i].nombre + "</h3>" +
-"<p><b>Profesión:</b> " +
-biblioteca[i].profesion +
-"</p>" +
-"</div>";
-
-}
-
-}
-
-document.getElementById("biblioteca")
-.innerHTML =
-"<h2>Biblioteca</h2>" + html;
-
-}
-
-biblioteca.push(personajeActual);
-
-localStorage.setItem(
-"bibliotecaPersonajes",
-JSON.stringify(biblioteca)
-);
-
-alert("Personaje guardado");
-
-}
-
-</script>
-
-</body>
-
-</html>
+const
