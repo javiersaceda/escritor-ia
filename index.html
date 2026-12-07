@@ -196,6 +196,18 @@ Guardar personaje
 
 <h2>Biblioteca</h2>
 
+<div id="consultar" class="pantalla">
+
+<h2>Consultar personajes</h2>
+
+<div id="consultaPersonajes">
+
+No hay personajes.
+
+</div>
+
+</div>
+  
 <div class="tarjeta">
 
 No hay personajes guardados.
@@ -366,7 +378,69 @@ document.getElementById("biblioteca")
 .innerHTML = html;
 
 }
+function borrarBiblioteca(){
 
+if(confirm("¿Borrar todos los personajes?")){
+
+localStorage.removeItem(
+"bibliotecaPersonajes"
+);
+
+alert("Biblioteca borrada");
+
+mostrarBiblioteca();
+
+}
+
+}
+
+function mostrarBibliotecaConsulta(){
+
+let biblioteca =
+JSON.parse(
+localStorage.getItem(
+"bibliotecaPersonajes"
+)
+) || [];
+
+let html = "";
+
+if(biblioteca.length===0){
+
+html =
+"<div class='tarjeta'>No hay personajes guardados.</div>";
+
+}else{
+
+for(let i=0;i<biblioteca.length;i++){
+
+html +=
+
+"<div class='tarjeta'>" +
+
+"<h3>"+biblioteca[i].nombre+"</h3>" +
+
+"<p><b>Edad:</b> "+biblioteca[i].edad+"</p>" +
+
+"<p><b>Profesión:</b> "+
+biblioteca[i].profesion+
+"</p>" +
+
+"<p><b>Objetivo:</b> "+
+biblioteca[i].objetivo+
+"</p>" +
+
+"</div>";
+
+}
+
+}
+
+document.getElementById(
+"consultaPersonajes"
+).innerHTML = html;
+
+}
 </script>
 
 </body>
