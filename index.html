@@ -319,15 +319,6 @@ style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ccc;border-r
 
 <div id="resultadoBiblioteca">
 `;
-  
-<input
-id="buscadorBiblioteca"
-placeholder="Buscar personaje..."
-onkeyup="filtrarBiblioteca()"
-style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ccc;border-radius:6px;">
-
-<div id="resultadoBiblioteca">
-`;
 
 if(biblioteca.length===0){
 
@@ -369,8 +360,6 @@ biblioteca[i].conflicto+
 "<button class='accion' onclick='eliminarPersonaje("+i+")'>🗑️ Borrar</button>" +
 
 "</div>";
-
-}
 
 }
 
@@ -439,6 +428,7 @@ localStorage.setItem(
 "bibliotecaPersonajes",
 JSON.stringify(biblioteca)
 );
+}
 
 function filtrarBiblioteca(){
 
