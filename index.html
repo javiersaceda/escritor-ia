@@ -158,8 +158,6 @@ los personajes de tus novelas.
 
 </div>
 
-</div>
-
 <div id="personajes" class="pantalla">
 
 <h2>Nuevo personaje</h2>
@@ -478,6 +476,10 @@ mostrarBiblioteca();
 }
 
 function editarPersonaje(indice){
+
+biblioteca.splice(indice,1);
+
+}
 
 let biblioteca =
 JSON.parse(
